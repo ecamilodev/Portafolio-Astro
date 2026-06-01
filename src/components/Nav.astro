@@ -1,0 +1,96 @@
+---
+import { profile } from '../data/profile';
+---
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="nav-brand mono">
+      <span class="text-accent">$</span>&nbsp;{profile.handle}
+    </a>
+    <div class="nav-links mono">
+      <a href="#proyectos">proyectos</a>
+      <a href="#stack">stack</a>
+      <a href="#experiencia">experiencia</a>
+      <a href="#contacto">contacto</a>
+    </div>
+    <div class="nav-status">
+      {profile.status.available && (
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="mono status-label">disponible</span>
+      )}
+    </div>
+  </div>
+</nav>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 10, 11, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    height: 64px;
+  }
+
+  .nav-brand {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .nav-brand:hover { opacity: 1; }
+
+  .nav-links {
+    display: none;
+    gap: var(--space-5);
+    font-size: 0.85rem;
+  }
+
+  .nav-links a {
+    color: var(--ink-dim);
+    position: relative;
+  }
+
+  .nav-links a:hover {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .nav-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .status-label {
+    font-size: 0.75rem;
+    color: var(--ink-dim);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @media (min-width: 768px) {
+    .nav-links { display: flex; }
+  }
+</style>

@@ -1,0 +1,24 @@
+{
+  "name": "portafolio-ecamilodev",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portafolio personal de Eduard Camilo Sánchez García — Backend / Full Stack Developer",
+  "author": "Eduard Camilo Sánchez García <sanchezeduard68@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "audit": "npm audit",
+    "audit:fix": "npm audit fix"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

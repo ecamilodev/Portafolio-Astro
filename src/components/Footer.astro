@@ -1,0 +1,64 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <p class="mono footer-brand">
+        <span class="text-accent">$</span> echo "© {year} {profile.name}"
+      </p>
+      <p class="mono text-mute footer-tagline">
+        Construido con Astro · desplegado en Vercel · sin tracking
+      </p>
+    </div>
+
+    <div class="footer-col footer-links">
+      <a href="#top" class="mono">↑ top</a>
+      <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="mono">github</a>
+      <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class="mono">linkedin</a>
+      <a href={`mailto:${profile.email}`} class="mono">email</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: var(--space-7) 0;
+    border-top: 1px dashed var(--line);
+    margin-top: var(--space-9);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .footer-brand {
+    font-size: 0.85rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.75rem;
+  }
+
+  .footer-links {
+    flex-direction: row;
+    gap: var(--space-5);
+    font-size: 0.85rem;
+  }
+
+  .footer-links a {
+    color: var(--ink-dim);
+  }
+</style>

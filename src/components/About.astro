@@ -1,0 +1,67 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="sobre-mi" class="about">
+  <div class="container">
+    <span class="section-label">01 / sobre-mi</span>
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title">
+          No escribo código bonito.<br />
+          Escribo código que <em>funciona en producción.</em>
+        </h2>
+      </div>
+      <div class="about-text">
+        <p>{profile.bio}</p>
+        <p>
+          He trabajado en pagos con Stripe, autenticación OTP con Firebase, integraciones con Google Maps, auditorías de seguridad y migraciones críticas de Flutter. La parte fácil es escribir el código. Lo difícil es entender qué pasa cuando un usuario en Puerto Rico no puede pagar a las 3am.
+        </p>
+        <p class="text-mute mono about-idiomas">
+          <span class="text-accent">// idiomas</span><br />
+          {profile.languages.map((lang, i) => (
+            <>
+              {lang.name}: <span class="text-dim">{lang.level}</span>{i < profile.languages.length - 1 ? ' · ' : ''}
+            </>
+          ))}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--space-9);
+    }
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .about-text em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .about-idiomas {
+    margin-top: var(--space-5);
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="top" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-meta mono fade-in">
+        <span>[ {profile.location} ]</span>
+        <span class="text-mute">·</span>
+        <span>{profile.timezone}</span>
+        <span class="text-mute">·</span>
+        <span class="text-accent">{profile.workMode}</span>
+      </div>
+
+      <h1 class="hero-title fade-in fade-in-delay-1">
+        <span class="hero-greeting">Hola, soy</span>
+        <span class="hero-name">{profile.shortName}.</span>
+      </h1>
+
+      <p class="hero-role mono fade-in fade-in-delay-2">
+        <span class="text-accent">&gt;</span> {profile.role}<span class="cursor"></span>
+      </p>
+
+      <p class="hero-tagline fade-in fade-in-delay-3">
+        {profile.tagline}
+      </p>
+
+      <div class="hero-actions fade-in fade-in-delay-4">
+        <a href="#proyectos" class="btn btn-primary">
+          Ver proyectos →
+        </a>
+        <a href="#contacto" class="btn">
+          Contactar
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-side fade-in fade-in-delay-3" aria-label="Identidad técnica">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="dot dot-r"></span>
+          <span class="dot dot-y"></span>
+          <span class="dot dot-g"></span>
+          <span class="hero-card-title mono">whoami.sh</span>
+        </div>
+        <div class="hero-card-body mono">
+          <p><span class="text-accent">$</span> cat ~/identity</p>
+          <p class="text-dim">name = "{profile.shortName}"</p>
+          <p class="text-dim">handle = "<span class="text-warn">{profile.handle}</span>"</p>
+          <p class="text-dim">role = "{profile.role}"</p>
+          <p class="text-dim">stack = ["PHP", "Laravel", "Flutter", "MySQL"]</p>
+          <p class="text-dim">edu = "Ing. Sistemas, FULL 2025"</p>
+          <p class="text-dim">company = "Steps Consulting Corp"</p>
+          <p class="text-dim">remote_from = "Bogotá → Puerto Rico"</p>
+          <p><span class="text-accent">$</span> _<span class="cursor"></span></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-9);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative gradient orb */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: 0.8rem;
+    color: var(--ink-dim);
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-title {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-greeting {
+    display: block;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--ink-mute);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-name {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 400;
+    line-height: 1;
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-dim) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-role {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+    max-width: 540px;
+    margin-bottom: var(--space-6);
+    color: var(--ink-dim);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  /* Terminal card */
+  .hero-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hero-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .hero-card-title {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--ink-mute);
+  }
+
+  .hero-card-body {
+    padding: var(--space-4);
+    font-size: 0.85rem;
+    line-height: 1.9;
+  }
+  .hero-card-body p { margin: 0; }
+</style>

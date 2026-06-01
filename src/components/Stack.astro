@@ -1,0 +1,125 @@
+---
+import { stack, categoryLabels, levelLabels, type StackItem } from '../data/stack';
+
+const grouped = stack.reduce((acc, item) => {
+  if (!acc[item.category]) acc[item.category] = [];
+  acc[item.category].push(item);
+  return acc;
+}, {} as Record<StackItem['category'], StackItem[]>);
+
+const categoryOrder: StackItem['category'][] = [
+  'backend', 'mobile', 'frontend', 'database', 'devops', 'tools',
+];
+---
+
+<section id="stack" class="stack-section">
+  <div class="container">
+    <span class="section-label">02 / stack</span>
+    <h2 class="section-title">
+      Las herramientas que uso a diario.<br />
+      <small>Sin inflar, sin "experto en todo".</small>
+    </h2>
+
+    <div class="stack-grid">
+      {categoryOrder.filter((c) => grouped[c]).map((category) => (
+        <div class="stack-block">
+          <h3 class="stack-category mono">
+            <span class="text-accent">$</span> {categoryLabels[category]}
+          </h3>
+          <ul class="stack-list">
+            {grouped[category].map((item) => (
+              <li class={`stack-item stack-level-${item.level}`}>
+                <span class="stack-name">{item.name}</span>
+                <span class="stack-level mono">{levelLabels[item.level]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .stack-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .stack-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .stack-block {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    transition: border-color 0.2s ease;
+  }
+
+  .stack-block:hover {
+    border-color: var(--line-strong);
+  }
+
+  .stack-category {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-dim);
+    text-transform: lowercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .stack-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .stack-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+
+  .stack-item:hover {
+    border-bottom-color: var(--line);
+  }
+
+  .stack-name {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .stack-level {
+    font-size: 0.7rem;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+  }
+
+  .stack-item.stack-level-expert .stack-level {
+    color: var(--accent);
+  }
+
+  .stack-item.stack-level-strong .stack-level {
+    color: var(--warn);
+  }
+
+  .stack-item.stack-level-learning .stack-level {
+    color: var(--ink-mute);
+    font-style: italic;
+  }
+</style>
